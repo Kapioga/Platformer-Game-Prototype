@@ -23,10 +23,11 @@ Afirstperson415_REDOProjectile::Afirstperson415_REDOProjectile()
 	CollisionComp->SetWalkableSlopeOverride(FWalkableSlopeOverride(WalkableSlope_Unwalkable, 0.f));
 	CollisionComp->CanCharacterStepUpOn = ECB_No;
 
-	//ballMesh = CreateDefaultSubobject<UStaticMeshComponent>("Ball Mesh");
+	ballMesh = CreateDefaultSubobject<UStaticMeshComponent>("Ball Mesh");
 
 	// Set as root component
 	RootComponent = CollisionComp;
+	ballMesh->SetupAttachment(CollisionComp);
 
 	// Use a ProjectileMovementComponent to govern this projectile's movement
 	ProjectileMovement = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileComp"));
@@ -55,8 +56,15 @@ void Afirstperson415_REDOProjectile::OnHit(UPrimitiveComponent* HitComp, AActor*
 		float RandNumX = UKismetMathLibrary::RandomFloatInRange(0.f, 1.f);
 		float RandNumY = UKismetMathLibrary::RandomFloatInRange(0.f, 1.f);
 		float RandNumZ = UKismetMathLibrary::RandomFloatInRange(0.f, 1.f);
+		float frameNum = UKismetMathLibrary::RandomFloatInRange(0.f, 3.f);
 
 		FLinearColor randColor = FLinearColor(RandNumX, RandNumY, RandNumZ, 1.f);
+
+		auto Decal = UGameplayStatics::SpawnDecalAtLocation(GetWorld(), baseMat, FVector(UKismetMathLibrary::RandomFloatInRange(20.f, 40.f)), Hit.Location, Hit.Normal.Rotation(), 0.f);
+		auto MatInstance = Decal->CreateDynamicMaterialInstance();
+
+		MatInstance->SetVectorParameterValue("Color", randColor);
+		MatInstance->SetScalarParameterValue("Color", frameNum);
 
 		if (colorP)
 		{

@@ -30,6 +30,15 @@ class Afirstperson415_REDOProjectile : public AActor
 	UPROPERTY(EditAnywhere)
 		UMaterial* baseMat;
 
+	UPROPERTY()
+		FLinearColor randColor;
+
+	UPROPERTY(EditAnywhere)
+		UMaterialInterface* projMat;
+
+	UPROPERTY(EditAnywhere)
+		UMaterialInstanceDynamic* dmiMat;
+
 	// Niagara System Properties
 	UPROPERTY(EditAnywhere)
 		UNiagaraSystem* colorP;
@@ -37,6 +46,10 @@ class Afirstperson415_REDOProjectile : public AActor
 public:
 	Afirstperson415_REDOProjectile();
 
+protected:
+	virtual void BeginPlay();
+
+public:
 	/** called when projectile hits something */
 	UFUNCTION()
 	void OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);

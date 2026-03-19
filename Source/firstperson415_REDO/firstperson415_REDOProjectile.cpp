@@ -2,7 +2,14 @@
 
 #include "firstperson415_REDOProjectile.h"
 #include "GameFramework/ProjectileMovementComponent.h"
+#include "Kismet/KismetMathLibrary.h"
 #include "Components/SphereComponent.h"
+#include "CubeDMIMod.generated.h"
+#include "Components/DecalComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraComponent.h"
+
 
 Afirstperson415_REDOProjectile::Afirstperson415_REDOProjectile() 
 {
@@ -15,6 +22,8 @@ Afirstperson415_REDOProjectile::Afirstperson415_REDOProjectile()
 	// Players can't walk on it
 	CollisionComp->SetWalkableSlopeOverride(FWalkableSlopeOverride(WalkableSlope_Unwalkable, 0.f));
 	CollisionComp->CanCharacterStepUpOn = ECB_No;
+
+	//ballMesh = CreateDefaultSubobject<UStaticMeshComponent>("Ball Mesh");
 
 	// Set as root component
 	RootComponent = CollisionComp;
@@ -39,5 +48,23 @@ void Afirstperson415_REDOProjectile::OnHit(UPrimitiveComponent* HitComp, AActor*
 		OtherComp->AddImpulseAtLocation(GetVelocity() * 100.0f, GetActorLocation());
 
 		Destroy();
+	}
+
+	if (OtherActor != nullptr)
+	{
+		float RandNumX = UKismetMathLibrary::RandomFloatInRange(0.f, 1.f);
+		float RandNumY = UKismetMathLibrary::RandomFloatInRange(0.f, 1.f);
+		float RandNumZ = UKismetMathLibrary::RandomFloatInRange(0.f, 1.f);
+
+		FLinearColor randColor = FLinearColor(RandNumX, RandNumY, RandNumZ, 1.f);
+
+		if (colorP)
+		{
+			UNiagaraComponent* particleComp = UNiagaraFunctionLibrary::SpawnSystemAttached(colorP, HitComp, NAME_None, FVector(-20.f, 0.f, 0.f), FRotator(0.f), EAttachLocation::KeepRelativeOffset, true);
+			particleComp->SetNiagaraVariableLinearColor(FString("RandomColor"), randColor);
+			//ballMesh->DestroyComponent();
+		}
+
+	
 	}
 }

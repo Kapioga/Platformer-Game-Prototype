@@ -23,6 +23,10 @@ class Afirstperson415_REDOProjectile : public AActor
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Movement, meta = (AllowPrivateAccess = "true"))
 	UProjectileMovementComponent* ProjectileMovement;
 
+	// Niagara System Properties
+	UPROPERTY(EditAnywhere)
+		UNiagaraSystem* colorP;
+
 public:
 	Afirstperson415_REDOProjectile();
 

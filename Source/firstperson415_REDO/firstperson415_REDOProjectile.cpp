@@ -64,7 +64,7 @@ void Afirstperson415_REDOProjectile::OnHit(UPrimitiveComponent* HitComp, AActor*
 
 	if (OtherActor != nullptr)
 	{
-	
+		//Randomizes color for Projectile
 		float frameNum = UKismetMathLibrary::RandomFloatInRange(0.f, 3.f);
 
 		auto Decal = UGameplayStatics::SpawnDecalAtLocation(GetWorld(), baseMat, FVector(UKismetMathLibrary::RandomFloatInRange(20.f, 40.f)), Hit.Location, Hit.Normal.Rotation(), 0.f);

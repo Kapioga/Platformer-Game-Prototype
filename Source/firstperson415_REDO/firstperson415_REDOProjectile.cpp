@@ -83,7 +83,7 @@ void Afirstperson415_REDOProjectile::OnHit(UPrimitiveComponent* HitComp, AActor*
 		auto MatInstance = Decal->CreateDynamicMaterialInstance();
 
 		MatInstance->SetVectorParameterValue("Color", randColor);
-		MatInstance->SetScalarParameterValue("Color", frameNum);
+		MatInstance->SetScalarParameterValue("Frame", frameNum);
 
 	}
 }

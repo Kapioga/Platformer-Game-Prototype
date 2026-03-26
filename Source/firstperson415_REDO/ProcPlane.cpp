@@ -22,14 +22,25 @@ void AProcPlane::BeginPlay()
 	
 }
 
+//Procedurally generates actor
 void AProcPlane::PostActorCreated()
 {
+	Super::PostActorCreated();
 	CreateMesh();
+	if (PlaneMat)
+	{
+		procMesh->SetMaterial(0, PlaneMat);
+	}
 }
-
+//Procedurally loads and manages actor
 void AProcPlane::PostLoad()
 {
+	Super::PostLoad();
 	CreateMesh();
+	if (PlaneMat)
+	{
+		procMesh->SetMaterial(0, PlaneMat);
+	}
 }
 
 // Called every frame
@@ -42,6 +53,6 @@ void AProcPlane::Tick(float DeltaTime)
 // Creates Procedural Mesh
 void AProcPlane::CreateMesh()
 {
-	procMesh->CreateMeshSection(0, Vertices, Triangles, TArray<FVector>(), TArray<FVector2D>(), TArray<FColor>(), TArray<FProcMeshTangent>(), true);
+	procMesh->CreateMeshSection(0, Vertices, Triangles, TArray<FVector>(), UV0, TArray<FColor>(), TArray<FProcMeshTangent>(), true);
 }
 

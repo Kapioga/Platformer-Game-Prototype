@@ -13,6 +13,8 @@
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraComponent.h"
 
+#include "PerlinProcTerrain.h"
+
 
 Afirstperson415_REDOProjectile::Afirstperson415_REDOProjectile() 
 {
@@ -84,6 +86,15 @@ void Afirstperson415_REDOProjectile::OnHit(UPrimitiveComponent* HitComp, AActor*
 
 		MatInstance->SetVectorParameterValue("Color", randColor);
 		MatInstance->SetScalarParameterValue("Frame", frameNum);
+
+		// Allows Projectile to collide woth Perlin Terrain
+
+		APerlinProcTerrain* procTerrain = Cast<APerlinProcTerrain>(OtherActor);
+
+		if (procTerrain)
+		{
+			procTerrain->AlterMesh(Hit.ImpactPoint);
+		}
 
 	}
 }

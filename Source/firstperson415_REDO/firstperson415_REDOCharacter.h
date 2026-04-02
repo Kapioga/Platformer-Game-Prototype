@@ -48,6 +48,11 @@ class Afirstperson415_REDOCharacter : public ACharacter
 public:
 	Afirstperson415_REDOCharacter();
 
+// Teleporting element for Portals
+public:
+	UPROPERTY(EditAnywhere)
+	bool isTeleporting;
+
 protected:
 	/** Called for movement input */
 	void Move(const FInputActionValue& Value);

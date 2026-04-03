@@ -8,6 +8,7 @@
 #include "Engine/TextureRenderTarget2D.h"
 #include "Components/BoxComponent.h"
 #include "firstperson415_REDOCharacter.h"
+#include "Components/ArrowComponent.h"
 #include "Portal.generated.h"
 
 class firstperson415_REDOCharacter;
@@ -35,6 +36,10 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 		USceneCaptureComponent2D * sceneCapture;
+
+	// Arrow Capture 
+	UPROPERTY(EditAnywhere)
+		UArrowComponent * rootArrow;
 
 	UPROPERTY(EditAnywhere)
 		UTextureRenderTarget2D* renderTarget;
